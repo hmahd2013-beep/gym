@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نرم‌افزار مدیریت باشگاه بدنسازی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#eceee9;--sf:#fff;--ink:#1c2321;--mu:#68716d;--ac:#0f6b5c;--br:#b8862f;--bd:#d5d9d3;--dn:#b3402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141917;--sf:#1e2522;--ink:#e8ece9;--mu:#98a39d;--ac:#3fb8a2;--br:#d9a84c;--bd:#33403b;--dn:#e0715f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141917;--sf:#1e2522;--ink:#e8ece9;--mu:#98a39d;--ac:#3fb8a2;--br:#d9a84c;--bd:#33403b;--dn:#e0715f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+header{background:var(--ac);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px;font-weight:800}header small{opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;background:var(--sf);border-bottom:1px solid var(--bd)}
+nav button{flex:none;border:0;background:none;color:var(--mu);font:600 14px Vazirmatn,Tahoma;padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{font-size:12px;color:var(--mu);display:block}
+input,select,textarea{width:100%;font:14px Vazirmatn,Tahoma;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+.b{border:0;background:var(--ac);color:#fff;font:600 13px Vazirmatn,Tahoma;padding:8px 14px;border-radius:8px;cursor:pointer}
+.b.s{background:var(--bd);color:var(--ink)}.b.d{background:var(--dn)}.b.k{background:var(--br)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:middle}th{color:var(--mu);font-weight:600}
+.er{display:grid;grid-template-columns:90px minmax(150px,2fr) 60px 80px minmax(110px,1fr) 80px 36px;gap:6px;margin-bottom:6px;min-width:680px}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;margin:2px;font-size:12px}
+.chip i{cursor:pointer;color:var(--dn);font-style:normal;margin-right:6px}
+#card{background:#fff;color:#1c2321;width:720px;max-width:100%;margin:0 auto;border:2px solid #0f6b5c;direction:rtl}
+#card .hd{background:#0f6b5c;color:#fff;text-align:center;padding:16px 12px}
+#card .hd h3{margin:0;font-size:26px;font-weight:800}#card .hd p{margin:2px 0 0;font-size:13px;opacity:.9}
+#card .in{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 14px;background:#f1f3ef;font-size:13px;border-bottom:2px solid #b8862f}
+#card .in b{color:#0f6b5c}
+#card .dy{background:#b8862f;color:#fff;padding:3px 14px;font-weight:700;font-size:14px;margin-top:8px}
+#card table{font-size:13px}#card th{background:#e5eae6;color:#1c2321}#card td,#card th{border:1px solid #cfd6d0;padding:6px 7px;text-align:center}
+#card td:nth-child(2){text-align:right;font-weight:600}
+#card .ft{padding:10px 14px;font-size:12px;color:#555;display:flex;justify-content:space-between;border-top:2px solid #0f6b5c;margin-top:10px}
+.emp{color:var(--mu);text-align:center;padding:14px}
+.dp{display:flex;gap:4px}.dp select{flex:1;padding:8px 2px}.rm{border-color:var(--br)}.ri{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}.ri.late,td.late{color:var(--dn);font-weight:700}
+</style>
+</head>
+<body>
+<header style="display:flex;align-items:center;gap:12px"><img id="lg" width="48" height="48" alt=""><div><h1 id="ht">باشگاه بدنسازی</h1><small>مدیریت شاگردها، برنامه تمرینی و ارسال برگه برنامه</small></div></header>
+<nav id="nv"></nav>
+<main id="mn"></main>
+<script>
+const METHODS=["ست معمولی","سوپرست","دراپ‌ست","پیرامیدی","ترای‌ست","جاینت‌ست","ست ترکیبی","رست‌پاز","تا ناتوانی","منفی (نگتیو)","۲۱ تایی","پیش‌خستگی","پس‌خستگی","ایزومتریک"];
+const DEF=[["سینه","پرس سینه هالتر","پرس سینه دمبل","پرس بالا سینه هالتر","پرس بالا سینه دمبل","پرس زیر سینه","قفسه سینه دمبل","قفسه سینه دستگاه","کراس اور کابل","شنا سوئدی","پشت بازو‌ دیپ سینه","پرس سینه دستگاه"],
+["پشت","بارفیکس","لت از جلو","زیربغل هالتر","زیربغل دمبل تک‌دست","زیربغل سیم‌کش نشسته","تی‌بار","زیربغل دستگاه","هایپراکستنشن","شراگ هالتر","شراگ دمبل","ددلیفت"],
+["شانه","پرس سرشانه هالتر","پرس سرشانه دمبل","نشر از جانب","نشر از جلو","نشر خم","فیس‌پول","پرس آرنولد","نشر از جانب کابل"],
+["جلو بازو","جلو بازو هالتر","جلو بازو دمبل","جلو بازو چکشی","جلو بازو لاری","جلو بازو کابل","جلو بازو تمرکزی","جلو بازو EZ"],
+["پشت بازو","پشت بازو سیم‌کش","پشت بازو هالتر خوابیده","پشت بازو دمبل پشت سر","پشت بازو کیک‌بک","پشت بازو دیپ","پشت بازو طناب"],
+["پا","اسکوات","لانچ","پرس پا","جلو پا دستگاه","پشت پا خوابیده","پشت پا ایستاده","ددلیفت رومانیایی","هاک اسکوات","ساق پا ایستاده","ساق پا نشسته","هیپ‌تراست","اسکوات بلغاری"],
+["شکم","کرانچ","کرانچ کابل","بالا آوردن پا آویزان","پلانک","دوچرخه شکم","روسی تویست","شکم ماشین"],
+["کاردیو","تردمیل","دوچرخه ثابت","الپتیکال","طناب‌زنی","روئینگ"]];
+const D0=()=>({gym:{name:"",trainer:"",address:"",phone:""},students:[],ex:DEF.map(g=>({g:g[0],l:g.slice(1)}))});
+let S,tab="st",D=null;
+try{S=JSON.parse(localStorage.getItem("gymapp"))}catch(e){}
+if(!S||!S.ex)S=D0();
+const save=()=>{try{localStorage.setItem("gymapp",JSON.stringify(S))}catch(e){}};
+const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const jal=(o=0)=>{const p=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(Date.now()+o*864e5)),f=t=>p.find(x=>x.type===t).value;return f("year")+"/"+f("month")+"/"+f("day")};
+const fd=s=>String(s==null?"":s).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const $=s=>document.querySelector(s);
+const TABS={st:"شاگردها",pr:"نوشتن برنامه",ex:"حرکت‌ها",rp:"گزارش درآمد",gm:"مشخصات باشگاه"};
+function nav(){$("#nv").innerHTML=Object.keys(TABS).map(k=>`<button class="${k==tab?"on":""}" onclick="go('${k}')">${TABS[k]}${k=="st"&&RC()?" ("+fd(RC())+")":""}</button>`).join("");$("#ht").textContent=S.gym.name||"باشگاه بدنسازی"}
+function go(t){tab=t;nav();({st:rSt,pr:rPr,ex:rEx,rp:rRp,gm:rGm})[t]()}
+/* مشخصات باشگاه */
+function rGm(){const g=S.gym;$("#mn").innerHTML=`<div class="box"><h2>مشخصات باشگاه (بالای برگه برنامه چاپ می‌شود)</h2><div class="g">
+<div><label>نام باشگاه</label><input value="${e(g.name)}" oninput="S.gym.name=this.value;save();nav()"></div>
+<div><label>نام مربی</label><input value="${e(g.trainer)}" oninput="S.gym.trainer=this.value;save()"></div>
+<div><label>تلفن</label><input value="${e(g.phone)}" oninput="S.gym.phone=this.value;save()"></div></div>
+<div style="margin-top:10px"><label>آدرس باشگاه</label><input value="${e(g.address)}" oninput="S.gym.address=this.value;save()"></div>
+</div><div class="box"><h2>پشتیبان‌گیری</h2><p>اطلاعات روی همین مرورگر ذخیره می‌شود. برای جلوگیری از از دست رفتن اطلاعات، هر چند وقت یک‌بار فایل پشتیبان بگیرید.</p><p><small>آخرین پشتیبان: ${S.lastBackup?fd(e(S.lastBackup)):"هنوز گرفته نشده"}</small></p><div class="row"><button class="b" onclick="backup()">دریافت فایل پشتیبان</button><label class="b k" style="display:inline-block;color:#fff;font-size:13px">بازگردانی از فایل<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div>`}
+/* تاریخ */
+const MN=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const dim=m=>m<=6?31:m<=11?30:29,K=s=>+String(s||"0").replace(/\//g,""),p2=n=>String(n).padStart(2,"0");
+function dp(v,cb){const p=(v||jal()).split("/").map(Number),cy=+jal().split("/")[0];let ys="",ds="";
+for(let y=cy-8;y<=cy+3;y++)ys+=`<option value="${y}" ${y==p[0]?"selected":""}>${fd(y)}</option>`;
+for(let d=1;d<=31;d++)ds+=`<option value="${d}" ${d==p[2]?"selected":""}>${fd(d)}</option>`;
+const ms=MN.map((n,i)=>`<option value="${i+1}" ${i+1==p[1]?"selected":""}>${n}</option>`).join("");
+return `<span class="dp" onchange="dpc(this,'${cb}')"><select>${ds}</select><select>${ms}</select><select>${ys}</select></span>`}
+function dpc(el,cb){const s=el.querySelectorAll("select"),m=+s[1].value,y=+s[2].value,d=Math.min(+s[0].value,dim(m));s[0].value=d;
+new Function("v",cb+"=v")(y+"/"+p2(m)+"/"+p2(d));save();nav()}
+function addM(v,k){let[y,m,d]=v.split("/").map(Number);m+=k;y+=Math.floor((m-1)/12);m=(m-1)%12+1;return y+"/"+p2(m)+"/"+p2(Math.min(d,dim(m)))}
+/* شاگردها */
+const GOALS=["افزایش حجم","کات (چربی‌سوزی)","حفظ وزن","قدرت","آمادگی جسمانی","سلامتی و تناسب"];
+let ST=null,EI=-1,PM={};
+S.students.forEach(s=>{s.pay=s.pay||[];s.hist=s.hist||[]});
+const blank=()=>({id:Date.now(),name:"",phone:"",gender:"مرد",age:"",height:"",weight:"",goal:GOALS[0],reg:jal(),due:"",hist:[],pay:[]});
+const money=a=>fd(Number(a||0).toLocaleString("en"))+" تومان";
+function rem(){const n=K(jal(7)),o=[];S.students.forEach((s,i)=>{if(s.due&&K(s.due)<=n)o.push({i,t:"شهریه",d:s.due,k:K(s.due)});
+const l=s.hist[s.hist.length-1];if(!l)o.push({i,t:"برنامه",d:"",k:0});else if(K(l.next)<=n)o.push({i,t:"برنامه",d:l.next,k:K(l.next)})});return o.sort((a,b)=>a.k-b.k)}
+const RC=()=>rem().length;
+function remBox(){const r=rem(),t=K(jal());if(!r.length)return"";
+return `<div class="box rm"><h2>یادآوری برای مربی (${fd(r.length)})</h2>${r.map(x=>{const s=S.students[x.i],late=x.k>0&&x.k<t,w=x.t=="شهریه"?"دریافت شهریه":"برنامه بعدی";
+const tx=!x.d?"هنوز برنامه‌ای ندارد":late?`${w}: از موعد گذشته (${fd(e(x.d))})`:x.k==t?`${w}: امروز`:`${w}: موعد ${fd(e(x.d))}`;
+return `<div class="ri ${late?"late":""}"><span><b>${e(s.name)}</b> - ${tx}</span><button class="b s" onclick="${x.t=="شهریه"?`payOpen(${x.i})`:`newProg(${x.i})`}">${x.t=="شهریه"?"ثبت پرداخت":"برنامه جدید"}</button></div>`}).join("")}</div>`}
+function rSt(){nav();if(!ST)ST=blank();const t=K(jal());
+const rows=S.students.map((s,i)=>{const l=s.hist[s.hist.length-1];
+return `<tr><td><b>${e(s.name)}</b><br><small>${e(s.phone)}</small></td><td>${e(s.gender||"")}${s.age?" - "+fd(e(s.age))+" سال":""}<br><small>${s.height?"قد "+fd(e(s.height)):""} ${s.weight?"وزن "+fd(e(s.weight)):""}</small></td><td>${e(s.goal||"-")}</td><td>${fd(e(s.reg))}</td><td>${fd(s.hist.length)}</td><td>${l?fd(e(l.date)):"-"}</td><td class="${l&&K(l.next)<t?"late":""}">${l?fd(e(l.next)):"-"}</td><td class="${s.due&&K(s.due)<t?"late":""}">${s.due?fd(e(s.due)):"-"}</td><td><div class="row" style="margin:0"><button class="b" onclick="newProg(${i})">برنامه جدید</button><button class="b k" onclick="payOpen(${i})">پرداخت</button><button class="b s" onclick="progOpen(${i})">پیشرفت</button><button class="b s" onclick="edSt(${i})">ویرایش</button><button class="b d" onclick="delSt(${i})">حذف</button></div></td></tr>`}).join("");
+$("#mn").innerHTML=`${remBox()}<div class="box"><h2>${EI<0?"افزودن شاگرد":"ویرایش "+e(ST.name)}</h2><div class="g">
+<div><label>نام و نام خانوادگی</label><input value="${e(ST.name)}" oninput="ST.name=this.value"></div>
+<div><label>تلفن</label><input inputmode="tel" value="${e(ST.phone)}" oninput="ST.phone=this.value"></div>
+<div><label>جنسیت</label><select onchange="ST.gender=this.value">${["مرد","زن"].map(x=>`<option ${x==ST.gender?"selected":""}>${x}</option>`).join("")}</select></div>
+<div><label>سن</label><input inputmode="numeric" value="${e(ST.age)}" oninput="ST.age=this.value"></div>
+<div><label>قد (سانتی‌متر)</label><input inputmode="numeric" value="${e(ST.height)}" oninput="ST.height=this.value"></div>
+<div><label>وزن (کیلوگرم)</label><input inputmode="numeric" value="${e(ST.weight)}" oninput="ST.weight=this.value"></div>
+<div><label>هدف شاگرد</label><select onchange="ST.goal=this.value">${GOALS.map(x=>`<option ${x==ST.goal?"selected":""}>${x}</option>`).join("")}</select></div>
+<div><label>تاریخ ثبت‌نام</label>${dp(ST.reg,"ST.reg")}</div></div>
+<div class="row"><button class="b" onclick="saveSt()">${EI<0?"ثبت شاگرد":"ذخیره تغییرات"}</button>${EI>=0?'<button class="b s" onclick="ST=null;EI=-1;rSt()">انصراف</button>':""}</div></div>
+<div class="box"><h2>لیست شاگردها (${fd(S.students.length)})</h2><div class="sc">${S.students.length?`<table><tr><th>شاگرد</th><th>مشخصات</th><th>هدف</th><th>ثبت‌نام</th><th>تعداد برنامه</th><th>تاریخ برنامه</th><th>برنامه بعدی</th><th>سررسید شهریه</th><th></th></tr>${rows}</table>`:'<div class="emp">هنوز شاگردی ثبت نشده.</div>'}</div></div>`}
+function saveSt(){if(!ST.name.trim())return alert("نام شاگرد را بنویسید");if(EI<0)S.students.push(ST);else S.students[EI]=ST;ST=null;EI=-1;save();rSt()}
+function edSt(i){ST=JSON.parse(JSON.stringify(S.students[i]));EI=i;rSt();scrollTo(0,0)}
+function delSt(i){if(confirm("این شاگرد و همه برنامه‌ها و پرداخت‌هایش حذف شود؟")){S.students.splice(i,1);ST=null;EI=-1;save();rSt()}}
+function payOpen(i){PM={type:"شهریه",amt:"",date:jal(),mon:"1"};tab="st";nav();rPay(i)}
+function rPay(i){const s=S.students[i],sum=t=>s.pay.filter(p=>p.type==t).reduce((a,p)=>a+Number(p.amt||0),0);
+$("#mn").innerHTML=`<div class="box"><div class="row" style="margin:0 0 10px"><button class="b s" onclick="rSt()">بازگشت به لیست</button></div><h2>پرداخت‌های ${e(s.name)}</h2>
+<p>مجموع شهریه: <b>${money(sum("شهریه"))}</b> | مجموع برنامه تمرینی: <b>${money(sum("برنامه تمرینی"))}</b></p>
+<div class="g"><div><label>سررسید شهریه بعدی (یادآوری)</label>${dp(s.due||jal(30),`S.students[${i}].due`)}</div></div>
+${s.due?"":'<small class="emp">سررسید هنوز ثبت نشده؛ با ثبت اولین شهریه خودکار تنظیم می‌شود.</small>'}</div>
+<div class="box"><h2>ثبت پرداخت جدید</h2><div class="g">
+<div><label>بابت</label><select onchange="PM.type=this.value;rPay(${i})">${["شهریه","برنامه تمرینی"].map(x=>`<option ${x==PM.type?"selected":""}>${x}</option>`).join("")}</select></div>
+<div><label>مبلغ (تومان)</label><input inputmode="numeric" value="${e(PM.amt)}" oninput="PM.amt=this.value"></div>
+<div><label>تاریخ پرداخت</label>${dp(PM.date,"PM.date")}</div>
+${PM.type=="شهریه"?`<div><label>مدت شهریه</label><select onchange="PM.mon=this.value">${[1,2,3,6,12].map(m=>`<option value="${m}" ${m==PM.mon?"selected":""}>${fd(m)} ماه</option>`).join("")}</select></div>`:""}</div>
+<div class="row"><button class="b" onclick="addPay(${i})">ثبت پرداخت</button></div></div>
+<div class="box"><h2>سابقه پرداخت</h2>${s.pay.length?`<div class="sc"><table><tr><th>تاریخ</th><th>بابت</th><th>مبلغ</th><th></th></tr>${s.pay.map((p,j)=>`<tr><td>${fd(e(p.date))}</td><td>${e(p.type)}${p.type=="شهریه"?" ("+fd(p.mon)+" ماه)":""}</td><td>${money(p.amt)}</td><td><button class="b d" onclick="S.students[${i}].pay.splice(${j},1);save();rPay(${i})">حذف</button></td></tr>`).join("")}</table></div>`:'<div class="emp">پرداختی ثبت نشده.</div>'}</div>`}
+function addPay(i){const s=S.students[i];if(!(+PM.amt>0))return alert("مبلغ را وارد کنید");
+s.pay.push({type:PM.type,amt:PM.amt,date:PM.date,mon:PM.mon});
+if(PM.type=="شهریه"){const b=s.due&&K(s.due)>K(PM.date)?s.due:PM.date;s.due=addM(b,+PM.mon)}
+PM.amt="";save();nav();rPay(i)}
+function newProg(i){const s=S.students[i];D={sid:i,title:"برنامه "+fd(s.hist.length+1),date:jal(),next:jal(30),note:"",rows:[mk("روز ۱")]};go("pr")}
+const mk=d=>({day:d,ex:S.ex[0].l[0],sets:"3",reps:"12",method:METHODS[0],rest:"۶۰ ثانیه"});
+/* نوشتن برنامه */
+function exOpts(sel){return S.ex.map(g=>`<optgroup label="${e(g.g)}">${g.l.map(x=>`<option ${x==sel?"selected":""}>${e(x)}</option>`).join("")}</optgroup>`).join("")}
+let FBN=3;
+const FB=[["اسکوات","پرس سینه دمبل","زیربغل سیم‌کش نشسته","پرس سرشانه دمبل","جلو بازو دمبل","پشت بازو سیم‌کش","کرانچ"],["پرس پا","پرس بالا سینه دمبل","لت از جلو","نشر از جانب","جلو بازو چکشی","پشت بازو طناب","پلانک"],["ددلیفت رومانیایی","پرس سینه دستگاه","تی‌بار","فیس‌پول","جلو بازو کابل","پشت بازو دمبل پشت سر","بالا آوردن پا آویزان"]];
+function fullBody(){if(D.rows.length>1&&!confirm("حرکت‌های فعلی با برنامه فول‌بادی جایگزین شود؟"))return;
+const cut=(S.students[D.sid].goal||"").startsWith("کات");D.rows=[];
+for(let d=0;d<FBN;d++){const day="روز "+fd(d+1);FB[d%3].forEach(x=>D.rows.push({day,ex:x,sets:"3",reps:"۱۰-۱۲",method:METHODS[0],rest:"۶۰-۹۰ ثانیه"}));
+if(cut)D.rows.push({day,ex:"تردمیل",sets:"1",reps:"۱۵ دقیقه",method:METHODS[0],rest:"-"})}
+D.title="فول‌بادی تازه‌وارد";rPr()}
+function rPr(){if(!S.students.length){$("#mn").innerHTML='<div class="box emp">اول از بخش «شاگردها» یک شاگرد ثبت کنید.</div>';return}
+if(!D||!S.students[D.sid])D={sid:0,title:"برنامه ۱",date:jal(),next:jal(30),note:"",rows:[mk("روز ۱")]};
+const st=S.students[D.sid];
+$("#mn").innerHTML=`<div class="box"><h2>برنامه جدید</h2><div class="g">
+<div><label>شاگرد</label><select onchange="D.sid=+this.value;rPr()">${S.students.map((s,i)=>`<option value="${i}" ${i==D.sid?"selected":""}>${e(s.name)}</option>`).join("")}</select></div>
+<div><label>عنوان برنامه</label><input value="${e(D.title)}" oninput="D.title=this.value"></div>
+<div><label>تاریخ برنامه</label>${dp(D.date,"D.date")}</div>
+<div><label>تاریخ برنامه بعدی</label>${dp(D.next,"D.next")}</div></div>
+<div class="row"><small>برنامه بعدی:</small>${[14,21,30,45,60].map(n=>`<button class="b s" onclick="D.next=jal(${n});rPr()">${fd(n)} روز دیگر</button>`).join("")}</div>
+<small>هدف شاگرد: <b>${e(st.goal||"-")}</b></small></div>
+<div class="box"><h2>برنامه آماده فول‌بادی (مناسب شاگرد تازه‌وارد)</h2><div class="row" style="margin:0"><div><label>تعداد روز تمرین در هفته</label><select onchange="FBN=+this.value;rPr()">${[2,3,4,5,6].map(n=>`<option value="${n}" ${n==FBN?"selected":""}>${fd(n)} روز</option>`).join("")}</select></div><button class="b k" onclick="fullBody()">ساخت فول‌بادی</button></div><small>بعد از ساخت، همه حرکت‌ها، ست‌ها و روش‌ها قابل تغییر است.</small></div>
+<div class="box"><h2>حرکت‌ها</h2><div class="sc"><div class="er"><label>روز</label><label>حرکت</label><label>ست</label><label>تکرار</label><label>روش تمرین</label><label>استراحت</label><span></span></div>
+${D.rows.map((r,i)=>`<div class="er"><input value="${e(r.day)}" oninput="D.rows[${i}].day=this.value"><select onchange="D.rows[${i}].ex=this.value">${exOpts(r.ex)}</select><input value="${e(r.sets)}" inputmode="numeric" oninput="D.rows[${i}].sets=this.value"><input value="${e(r.reps)}" oninput="D.rows[${i}].reps=this.value"><select onchange="D.rows[${i}].method=this.value">${METHODS.map(m=>`<option ${m==r.method?"selected":""}>${m}</option>`).join("")}</select><input value="${e(r.rest)}" oninput="D.rows[${i}].rest=this.value"><button class="b d" onclick="D.rows.splice(${i},1);rPr()">×</button></div>`).join("")}</div>
+<div class="row"><button class="b s" onclick="addRow(0)">+ حرکت جدید</button><button class="b s" onclick="addRow(1)">+ روز جدید</button></div>
+<div style="margin-top:10px"><label>توضیحات مربی (تغذیه، نکات، مکمل...)</label><textarea rows="2" oninput="D.note=this.value">${e(D.note)}</textarea></div>
+<div class="row"><button class="b" onclick="card()">ساخت برگه و عکس</button><button class="b k" onclick="saveProg()">ثبت در پرونده ${e(st.name)}</button></div></div>
+<div class="box"><h2>برنامه‌های قبلی ${e(st.name)}</h2>${st.hist.length?st.hist.map((h,i)=>`<span class="chip">${e(h.title)} - ${fd(e(h.date))}<i onclick="loadH(${i})" style="color:var(--ac)">باز کردن</i></span>`).join(""):'<div class="emp">هنوز برنامه‌ای ثبت نشده.</div>'}</div>
+<div id="out"></div>`}
+function addRow(nd){const l=D.rows[D.rows.length-1],r=mk(l?l.day:"روز ۱");if(nd){const n=new Set(D.rows.map(x=>x.day)).size+1;r.day="روز "+fd(n)}else if(l)Object.assign(r,l);D.rows.push(r);rPr()}
+function saveProg(){const st=S.students[D.sid];st.hist.push(JSON.parse(JSON.stringify({title:D.title,date:D.date,next:D.next,note:D.note,rows:D.rows})));save();alert("برنامه در پرونده شاگرد ثبت شد.");rPr()}
+function loadH(i){D=Object.assign({sid:D.sid},JSON.parse(JSON.stringify(S.students[D.sid].hist[i])));rPr();card()}
+function card(){const st=S.students[D.sid],g=S.gym,days=[];D.rows.forEach(r=>{let d=days.find(x=>x.n==r.day);if(!d)days.push(d={n:r.day,r:[]});d.r.push(r)});
+$("#out").innerHTML=`<div class="box"><h2>برگه برنامه</h2><div style="overflow-x:auto"><div id="card"><div class="hd"><img src="${LOGO}" width="68" height="68" style="margin-bottom:4px"><h3>${e(g.name||"نام باشگاه")}</h3><p>${e(g.address)}${g.phone?" | تلفن: "+fd(e(g.phone)):""}</p></div>
+<div class="in"><span>شاگرد: <b>${e(st.name)}</b></span><span>مربی: <b>${e(g.trainer||"-")}</b></span><span>تاریخ ثبت‌نام: <b>${fd(e(st.reg))}</b></span><span>جنسیت: <b>${e(st.gender||"-")}</b></span><span>سن: <b>${fd(e(st.age||"-"))}</b></span><span>قد: <b>${fd(e(st.height||"-"))}</b></span><span>وزن: <b>${fd(e(st.weight||"-"))}</b></span><span>هدف: <b>${e(st.goal||"-")}</b></span><span>${e(D.title)} (برنامه شماره ${fd(st.hist.length+(st.hist.some(h=>h.date==D.date&&h.title==D.title)?0:1))})</span><span>تاریخ برنامه: <b>${fd(e(D.date))}</b></span><span>برنامه بعدی: <b>${fd(e(D.next))}</b></span></div>
+${days.map(d=>`<div class="dy">${e(d.n)}</div><table><tr><th>#</th><th>حرکت</th><th>ست</th><th>تکرار</th><th>روش تمرین</th><th>استراحت</th></tr>${d.r.map((r,i)=>`<tr><td>${fd(i+1)}</td><td>${e(r.ex)}</td><td>${fd(e(r.sets))}</td><td>${fd(e(r.reps))}</td><td>${e(r.method)}</td><td>${fd(e(r.rest))}</td></tr>`).join("")}</table>`).join("")}
+<div class="ft"><span>${D.note?"توضیحات: "+e(D.note):"موفق باشید"}</span><span>${e(g.name)}</span></div></div></div>
+<div class="row"><button class="b" onclick="img(0)">ذخیره عکس</button><button class="b k" onclick="img(1)">اشتراک‌گذاری</button></div></div>`;$("#out").scrollIntoView({behavior:"smooth"})}
+/* حرکت‌ها */
+function rEx(){$("#mn").innerHTML=`<div class="box"><h2>افزودن حرکت جدید</h2><div class="g"><div><label>گروه عضلانی</label><select id="eg">${S.ex.map((g,i)=>`<option value="${i}">${e(g.g)}</option>`).join("")}</select></div>
+<div><label>نام حرکت</label><input id="en"></div></div><div class="row"><button class="b" onclick="addEx()">افزودن به لیست</button></div></div>
+${S.ex.map((g,gi)=>`<div class="box"><h2>${e(g.g)} (${fd(g.l.length)})</h2>${g.l.map((x,xi)=>`<span class="chip">${e(x)}<i onclick="delEx(${gi},${xi})">×</i></span>`).join("")}</div>`).join("")}`}
+function addEx(){const n=$("#en").value.trim();if(!n)return;S.ex[+$("#eg").value].l.push(n);save();rEx()}
+function delEx(g,x){S.ex[g].l.splice(x,1);save();rEx()}
+/* لوگو */
+const LOGO="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="56" fill="#0f6b5c" stroke="#b8862f" stroke-width="5"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M36 44L43 27L52 38L60 20L68 38L77 27L84 44Z" fill="#b8862f"/><rect x="36" y="46" width="48" height="5" rx="2.5" fill="#b8862f"/><rect x="30" y="64" width="60" height="7" rx="3.5" fill="#fff"/><rect x="21" y="54" width="9" height="27" rx="3" fill="#fff"/><rect x="90" y="54" width="9" height="27" rx="3" fill="#fff"/><rect x="31" y="58" width="7" height="19" rx="2" fill="#e6b85c"/><rect x="82" y="58" width="7" height="19" rx="2" fill="#e6b85c"/><path d="M40 92Q60 104 80 92" fill="none" stroke="#b8862f" stroke-width="4" stroke-linecap="round"/></svg>');
+$("#lg").src=LOGO;
+if(!S.gym.name){S.gym.name="باشگاه سورنا";save()}
+/* ذخیره فایل */
+async function dl(name,data){try{const d=window.claude&&await claude.use("downloads");if(!d){const b=data instanceof Blob?data:new Blob([data]),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=name;document.body.appendChild(l);l.click();l.remove();return true}await d.save({filename:name,data});return true}catch(x){if(!x||x.code!="declined")alert("ذخیره انجام نشد.");return false}}
+function img(share){const n="برنامه-"+S.students[D.sid].name+".png";
+html2canvas($("#card"),{scale:2,backgroundColor:"#fff"}).then(c=>c.toBlob(async b=>{const f=new File([b],n,{type:"image/png"});
+if(share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:n})}catch(x){}return}
+dl(n,b)})).catch(()=>alert("ساخت عکس انجام نشد. دوباره تلاش کنید."))}
+/* پشتیبان */
+async function backup(){if(await dl("gym-backup-"+jal().replace(/\//g,"-")+".json",JSON.stringify(S))){S.lastBackup=jal();save();rGm()}}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.students||!o.ex||!o.gym)throw 0;if(!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟"))return;S=o;S.students.forEach(s=>{s.pay=s.pay||[];s.hist=s.hist||[]});save();ST=null;EI=-1;D=null;go("st")}catch(x){alert("فایل پشتیبان معتبر نیست.")}};r.readAsText(f)}
+/* پیشرفت شاگرد */
+const MET=[["weight","وزن (کیلوگرم)"],["arm","دور بازو"],["chest","دور سینه"],["waist","دور کمر"],["thigh","دور ران"]];
+let PG={m:"weight"},PE={};
+function progOpen(i){PE={date:jal()};PG={m:"weight"};tab="st";nav();rProg(i)}
+function chart(pts,lab){if(pts.length<2)return'<div class="emp">برای نمودار حداقل ۲ اندازه‌گیری لازم است.</div>';
+const W=600,H=190,P=30,mn=Math.min(...pts),r=(Math.max(...pts)-mn)||1,xy=pts.map((v,i)=>[P+i*(W-2*P)/(pts.length-1),H-P-(v-mn)/r*(H-2*P)]);
+return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;direction:ltr"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--br)"/><text x="${p[0]}" y="${p[1]-9}" font-size="12" text-anchor="middle" fill="currentColor">${fd(pts[i])}</text><text x="${p[0]}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--mu)">${fd(lab[i].slice(2))}</text>`).join("")}</svg>`}
+function rProg(i){const s=S.students[i];s.prog=s.prog||[];
+const L=s.prog.map((x,j)=>({...x,j})).sort((a,b)=>K(a.date)-K(b.date)),m=PG.m,P=L.filter(x=>x[m]!==undefined&&x[m]!==""),
+ch=k=>{const v=L.filter(x=>x[k]!==undefined&&x[k]!=="").map(x=>+x[k]);if(v.length<2)return"-";const d=Math.round((v[v.length-1]-v[0])*10)/10;return fd((d>0?"+":"")+d)};
+$("#mn").innerHTML=`<div class="box"><div class="row" style="margin:0 0 10px"><button class="b s" onclick="rSt()">بازگشت به لیست</button></div><h2>پیشرفت ${e(s.name)} (هدف: ${e(s.goal||"-")})</h2>
+<div class="g"><div><label>تاریخ اندازه‌گیری</label>${dp(PE.date,"PE.date")}</div>${MET.map(x=>`<div><label>${x[1]}</label><input inputmode="decimal" value="${e(PE[x[0]])}" oninput="PE.${x[0]}=this.value"></div>`).join("")}</div>
+<div class="row"><button class="b" onclick="addProg(${i})">ثبت اندازه‌گیری</button></div></div>
+<div class="box"><h2>نمودار</h2><div class="g"><div><label>شاخص</label><select onchange="PG.m=this.value;rProg(${i})">${MET.map(x=>`<option value="${x[0]}" ${x[0]==m?"selected":""}>${x[1]}</option>`).join("")}</select></div></div>${chart(P.map(x=>+x[m]),P.map(x=>x.date))}</div>
+<div class="box"><h2>سابقه اندازه‌گیری</h2>${L.length?`<div class="sc"><table><tr><th>تاریخ</th>${MET.map(x=>`<th>${x[1]}</th>`).join("")}<th></th></tr>${L.map(x=>`<tr><td>${fd(e(x.date))}</td>${MET.map(y=>`<td>${x[y[0]]?fd(e(x[y[0]])):"-"}</td>`).join("")}<td><button class="b d" onclick="S.students[${i}].prog.splice(${x.j},1);save();rProg(${i})">حذف</button></td></tr>`).join("")}<tr><td><b>تغییر از اول</b></td>${MET.map(y=>`<td><b>${ch(y[0])}</b></td>`).join("")}<td></td></tr></table></div>`:'<div class="emp">هنوز اندازه‌گیری ثبت نشده.</div>'}</div>`}
+function addProg(i){const s=S.students[i];if(!MET.some(x=>PE[x[0]]))return alert("حداقل یک مقدار وارد کنید");
+const o={date:PE.date};MET.forEach(x=>o[x[0]]=PE[x[0]]||"");s.prog.push(o);
+const w=s.prog.filter(x=>x.weight).sort((a,b)=>K(a.date)-K(b.date)).pop();if(w)s.weight=w.weight;
+PE={date:PE.date};save();rProg(i)}
+/* گزارش درآمد */
+let RY=+jal().split("/")[0];
+function rRp(){const all=[];S.students.forEach(s=>(s.pay||[]).forEach(p=>all.push(p)));const sm=l=>l.reduce((a,p)=>a+Number(p.amt||0),0),cy=+jal().split("/")[0];
+const ms=MN.map((n,i)=>{const l=all.filter(p=>p.date&&p.date.startsWith(RY+"/"+p2(i+1))),t=sm(l.filter(p=>p.type=="شهریه")),g=sm(l.filter(p=>p.type!="شهریه"));return{n,t,g,s:t+g,c:l.length}});
+const mx=Math.max(1,...ms.map(x=>x.s)),T=ms.reduce((a,x)=>a+x.t,0),G=ms.reduce((a,x)=>a+x.g,0),cm=RY==cy?ms[+jal().split("/")[1]-1].s:null;
+$("#mn").innerHTML=`<div class="box"><h2>گزارش درآمد</h2><div class="g"><div><label>سال</label><select onchange="RY=+this.value;rRp()">${[0,1,2,3,4,5,6].map(k=>cy+1-k).map(y=>`<option value="${y}" ${y==RY?"selected":""}>${fd(y)}</option>`).join("")}</select></div></div>
+<div class="g" style="margin-top:12px"><div class="box" style="margin:0"><label>جمع کل سال</label><b>${money(T+G)}</b></div><div class="box" style="margin:0"><label>شهریه</label><b>${money(T)}</b></div><div class="box" style="margin:0"><label>برنامه تمرینی</label><b>${money(G)}</b></div>${cm!==null?`<div class="box" style="margin:0"><label>این ماه</label><b>${money(cm)}</b></div>`:""}</div></div>
+<div class="box"><h2>درآمد هر ماه</h2><div class="sc"><table><tr><th>ماه</th><th>تعداد پرداخت</th><th>شهریه</th><th>برنامه تمرینی</th><th>جمع</th><th style="width:25%"></th></tr>${ms.map(x=>`<tr><td>${x.n}</td><td>${fd(x.c)}</td><td>${money(x.t)}</td><td>${money(x.g)}</td><td><b>${money(x.s)}</b></td><td><div style="background:var(--ac);height:10px;border-radius:5px;width:${Math.round(x.s/mx*100)}%"></div></td></tr>`).join("")}</table></div></div>`}
+$("#lg").src=LOGO;
+go("st");
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
